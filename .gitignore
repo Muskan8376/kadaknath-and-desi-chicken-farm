@@ -1,0 +1,77 @@
+# ==============================================================================
+# Git Ignore Configuration - Kadaknath & Desi Poultry Farm
+# Prevents accidental commits of secrets, build artifacts, and bulky dependencies
+# ==============================================================================
+
+# 1. Dependencies
+node_modules/
+*/node_modules/
+package-lock.json.bak
+
+# 2. Production & Build Outputs
+dist/
+dist-ssr/
+build/
+client/dist/
+client/dist-ssr/
+
+# 3. Environment Secrets & Credentials (CRITICAL SECURITY)
+.env
+.env.*
+!.env.example
+*.env
+server/.env
+client/.env
+server/.env.local
+client/.env.local
+
+# 4. Logs & Debugging
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# 5. OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# 6. IDE & Editor Artifacts
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+
+# 7. Temporary / Test Image Outputs
+server/test-*.jpg
+server/test-*.png
+server/clean-bg-*.jpg
+server/cleaned-title-bg.jpg
+server/crop-title.png
+server/title-region-updated.jpg
+server/title-region.jpg
+
+# 8. Miscellaneous Runtime Files
+.pnp
+.pnp.js
+.coverage
+coverage/
+*.pid
+*.seed
+*.pid.lock

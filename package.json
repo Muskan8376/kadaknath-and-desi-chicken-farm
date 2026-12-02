@@ -1,0 +1,22 @@
+{
+  "name": "kadaknath-farm-gurugram",
+  "version": "1.0.0",
+  "description": "Full Stack MERN Website for Kadaknath Farm Gurugram",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix server install && npm --prefix client install && npm --prefix client run build",
+    "start": "node server/server.js",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "dev": "node run-all.js"
+  },
+  "keywords": [
+    "kadaknath",
+    "poultry",
+    "gurugram",
+    "mern",
+    "organic-farm"
+  ],
+  "author": "Kadaknath Farm Gurugram",
+  "license": "ISC"
+}

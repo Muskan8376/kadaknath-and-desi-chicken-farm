@@ -1,0 +1,882 @@
+:root {
+  --primary: #065f46;
+  --primary-dark: #064e3b;
+  --primary-light: #10b981;
+  --primary-glow: rgba(16, 185, 129, 0.25);
+  
+  --accent: #f59e0b;
+  --accent-hover: #d97706;
+  --accent-light: #fef3c7;
+  
+  --bg-dark: #0b120f;
+  --bg-card-dark: #121c17;
+  --bg-light: #f8faf8;
+  --bg-sand: #f4f6f0;
+  
+  --text-main: #13201a;
+  --text-muted: #566860;
+  --text-light: #f3f6f4;
+  --text-light-muted: #9eb1a8;
+  
+  --border-light: #e2e8e3;
+  --border-dark: rgba(255, 255, 255, 0.1);
+  --border-glass: rgba(16, 185, 129, 0.2);
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 25px -5px rgba(6, 95, 70, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 20px 40px -15px rgba(6, 95, 70, 0.22);
+  --shadow-glow: 0 0 30px rgba(16, 185, 129, 0.35);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+  
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background-color: var(--bg-light);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f2;
+}
+::-webkit-scrollbar-thumb {
+  background: #065f46;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #047857;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.glass-panel-dark {
+  background: rgba(18, 28, 23, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Utility Containers */
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 32px);
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 14px;
+  }
+}
+
+/* Animations & Keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+  50% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.75); }
+}
+
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes heroCardHover {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+  50% { transform: translate(-30px, 20px) scale(1.15); opacity: 1; }
+}
+
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  50% { transform: translate(25px, -20px) scale(1.1); opacity: 0.95; }
+}
+
+@keyframes sheenSweep {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  35%, 100% { transform: translateX(250%) skewX(-20deg); }
+}
+
+@keyframes ripplePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65), 0 8px 25px rgba(37, 211, 102, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0), 0 8px 25px rgba(37, 211, 102, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 8px 25px rgba(37, 211, 102, 0.4);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(15deg); }
+}
+
+/* Animation Helper Classes */
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.pulse-glow {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+.float-badge {
+  animation: floatBadge 3.2s infinite ease-in-out;
+}
+
+.hero-card-float {
+  animation: heroCardHover 5s ease-in-out infinite;
+}
+
+.ambient-glow-1 {
+  animation: orbFloat1 10s infinite ease-in-out;
+}
+
+.ambient-glow-2 {
+  animation: orbFloat2 12s infinite ease-in-out;
+}
+
+.whatsapp-pulse {
+  animation: ripplePulse 2.2s infinite ease-in-out;
+}
+
+.shimmer-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-badge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: sheenSweep 4s infinite ease-in-out;
+}
+
+.modal-animate {
+  animation: modalSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scroll Reveal Elements */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: 0.08s; }
+.stagger-2 { transition-delay: 0.16s; }
+.stagger-3 { transition-delay: 0.24s; }
+.stagger-4 { transition-delay: 0.32s; }
+.stagger-5 { transition-delay: 0.40s; }
+
+/* Marquee Running Ticker */
+.marquee-container {
+  overflow: hidden;
+  user-select: none;
+  background: linear-gradient(90deg, #064e3b 0%, #065f46 50%, #047857 100%);
+  border-top: 1px solid rgba(52, 211, 153, 0.2);
+  border-bottom: 1px solid rgba(52, 211, 153, 0.2);
+  padding: 12px 0;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  gap: 36px;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e6f4ea;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.marquee-item strong {
+  color: #fcd34d;
+}
+
+.marquee-separator {
+  color: #34d399;
+  opacity: 0.7;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero-card-float,
+  .ambient-glow-1,
+  .ambient-glow-2,
+  .whatsapp-pulse,
+  .shimmer-badge::after,
+  .float-badge,
+  .marquee-track {
+    animation: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+  color: white;
+  box-shadow: 0 4px 14px rgba(6, 95, 70, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #047857 0%, #064e3b 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(6, 95, 70, 0.4);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #111;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+}
+
+.btn-accent:hover {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+}
+
+.btn-whatsapp:hover {
+  background: #20bd5a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border-light);
+  color: var(--text-main);
+}
+
+.btn-outline:hover {
+  background: rgba(6, 95, 70, 0.05);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline-white {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  backdrop-filter: blur(4px);
+}
+
+.btn-outline-white:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: white;
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+.btn-lg {
+  padding: clamp(10px, 2.5vw, 14px) clamp(16px, 3.5vw, 32px);
+  font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+}
+
+/* Badge styles */
+.badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.badge-green {
+  background: rgba(16, 185, 129, 0.15);
+  color: #065f46;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-gold {
+  background: rgba(245, 158, 11, 0.18);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+/* Section Common Styling */
+.section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto clamp(28px, 5vw, 48px);
+}
+
+.section-subtitle {
+  color: var(--primary-light);
+  font-weight: 700;
+  font-size: clamp(0.78rem, 1.8vw, 0.9rem);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  color: var(--text-main);
+  margin-bottom: clamp(10px, 2vw, 16px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.section-description {
+  color: var(--text-muted);
+  font-size: clamp(0.92rem, 2vw, 1.05rem);
+  line-height: 1.6;
+}
+
+/* General Mobile/Tablet Helper Utilities */
+@media (max-width: 768px) {
+  .section-padding-responsive {
+    padding: 50px 0 !important;
+  }
+}
+
+/* ==========================================================================
+   ANIMATIONS & DYNAMIC MICRO-INTERACTIONS
+   ========================================================================== */
+
+/* Keyframe Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroCardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes floatBadge {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+@keyframes orbFloat1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-35px, 25px) scale(1.12);
+  }
+  100% {
+    transform: translate(20px, -20px) scale(0.95);
+  }
+}
+
+@keyframes orbFloat2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(30px, -25px) scale(1.15);
+  }
+  100% {
+    transform: translate(-25px, 20px) scale(0.92);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulseRadar {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7), 0 8px 25px rgba(37, 211, 102, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0), 0 8px 25px rgba(37, 211, 102, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 8px 25px rgba(37, 211, 102, 0.45);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Ambient glow blobs in hero */
+.ambient-glow-1 {
+  animation: orbFloat1 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ambient-glow-2 {
+  animation: orbFloat2 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Hero card float */
+.hero-card-float {
+  animation: heroCardFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Floating round badge */
+.float-badge {
+  animation: floatBadge 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Shimmer ribbon badge */
+.shimmer-badge {
+  background: linear-gradient(90deg, #059669 0%, #10b981 30%, #6ee7b7 50%, #10b981 70%, #059669 100%) !important;
+  background-size: 200% auto !important;
+  animation: sheenSweep 4s linear infinite;
+}
+
+/* Pulsing radar for floating action button */
+.whatsapp-pulse {
+  animation: pulseRadar 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+}
+
+/* Modal pop-up animation */
+.modal-animate {
+  animation: modalSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Scroll reveal classes */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays */
+.stagger-1 {
+  transition-delay: 0.08s;
+}
+
+.stagger-2 {
+  transition-delay: 0.16s;
+}
+
+.stagger-3 {
+  transition-delay: 0.24s;
+}
+
+.stagger-4 {
+  transition-delay: 0.32s;
+}
+
+.stagger-5 {
+  transition-delay: 0.40s;
+}
+
+/* Continuous Trust Marquee Bar */
+.marquee-container {
+  overflow: hidden;
+  background: #064e3b;
+  color: #ffffff;
+  padding: 14px 0;
+  border-top: 1px solid rgba(52, 211, 153, 0.25);
+  border-bottom: 1px solid rgba(52, 211, 153, 0.25);
+  white-space: nowrap;
+  position: relative;
+  user-select: none;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-track {
+  display: inline-flex;
+  gap: 36px;
+  animation: marqueeScroll 26s linear infinite;
+  will-change: transform;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ecfdf5;
+  text-transform: uppercase;
+}
+
+.marquee-dot {
+  color: #f59e0b;
+  font-size: 0.75rem;
+  margin-left: 20px;
+}
+
+/* Interactive Card Micro-Interactions */
+.interactive-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+.interactive-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Button hover feedback */
+.btn {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97) translateY(0);
+}
+
+/* Accessibility: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* Floating Actions Mobile Styling & Compact Mobile View */
+@media (max-width: 640px) {
+  /* 1. Global Font Scaling for Mobile */
+  html {
+    font-size: 14px !important;
+  }
+
+  body {
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+  }
+
+  h1 {
+    font-size: 1.6rem !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  h2,
+  .section-title {
+    font-size: 1.25rem !important;
+    line-height: 1.25 !important;
+    margin-bottom: 6px !important;
+    font-weight: 800 !important;
+  }
+
+  h3 {
+    font-size: 0.95rem !important;
+    line-height: 1.25 !important;
+  }
+
+  h4 {
+    font-size: 0.84rem !important;
+  }
+
+  p,
+  .section-description {
+    font-size: 0.78rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .section-subtitle {
+    font-size: 0.66rem !important;
+    margin-bottom: 4px !important;
+    letter-spacing: 0.05em !important;
+  }
+
+  .section-header {
+    margin: 0 auto 18px !important;
+  }
+
+  /* Compact section vertical paddings */
+  section {
+    padding: 34px 0 !important;
+  }
+
+  /* Compact Containers */
+  .container {
+    padding: 0 12px !important;
+  }
+
+  /* 2. Remove Unnecessary Clutter on Mobile */
+  .hide-on-mobile,
+  .ambient-glow-1,
+  .ambient-glow-2,
+  .hero-float-badge,
+  .hero-top-tagline-wrap {
+    display: none !important;
+  }
+
+  /* 3. Mobile Compact Cards - Gallery */
+  .farm-gallery-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+  .farm-gallery-card {
+    height: 130px !important;
+    border-radius: 12px !important;
+  }
+  .farm-gallery-card .zoom-hint-overlay {
+    display: none !important;
+  }
+
+  /* 4. Mobile Compact Cards - Testimonials */
+  .testimonials-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .testimonial-card {
+    padding: 12px 14px !important;
+    border-radius: 12px !important;
+  }
+  .testimonial-card p {
+    font-size: 0.78rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* 5. Mobile Compact Cards - Poster Pamphlet Showcase */
+  .poster-container {
+    padding: 14px 12px !important;
+    border-radius: 14px !important;
+    gap: 16px !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  /* 6. Mobile Contact Section & Form */
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  .contact-grid > div {
+    padding: 16px 14px !important;
+    border-radius: 14px !important;
+  }
+
+  /* 7. Marquee Bar on Mobile */
+  .marquee-container {
+    padding: 8px 0 !important;
+  }
+  .marquee-item {
+    font-size: 0.72rem !important;
+    gap: 6px !important;
+  }
+  .marquee-track {
+    gap: 20px !important;
+  }
+
+  /* 8. Buttons Compact Sizing */
+  .btn {
+    padding: 8px 14px !important;
+    font-size: 0.78rem !important;
+    border-radius: 8px !important;
+  }
+  .btn-lg {
+    padding: 10px 16px !important;
+    font-size: 0.82rem !important;
+    min-height: 38px !important;
+  }
+  .btn-sm {
+    padding: 6px 10px !important;
+    font-size: 0.72rem !important;
+  }
+
+  /* 9. Floating Quick Actions */
+  .floating-quick-actions {
+    bottom: 12px !important;
+    right: 12px !important;
+    gap: 8px !important;
+  }
+  .floating-quick-actions a,
+  .floating-quick-actions button {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .floating-quick-actions svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+
