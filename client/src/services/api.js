@@ -1,12 +1,18 @@
 // Resilient API Base Configuration with Multi-Port Detection
+const envApiUrl = import.meta.env.VITE_API_URL
+  ? String(import.meta.env.VITE_API_URL).trim().replace(/\/+$/, '')
+  : '';
+const isLocalHost =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
 const CANDIDATE_BASES = [
-  import.meta.env.VITE_API_URL,
-  'http://localhost:5001/api',
-  'http://localhost:5000/api',
+  envApiUrl,
+  ...(isLocalHost ? ['http://localhost:5001/api', 'http://localhost:5000/api'] : []),
   '/api',
 ].filter(Boolean);
 
-let cachedApiBase = CANDIDATE_BASES[0] || 'http://localhost:5001/api';
+let cachedApiBase = CANDIDATE_BASES[0] || '/api';
 
 const apiFetch = async (endpoint, options = {}) => {
   try {

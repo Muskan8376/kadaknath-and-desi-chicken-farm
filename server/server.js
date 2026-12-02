@@ -101,15 +101,67 @@ const orderLimiter = createRateLimiter({ windowMs: 10 * 60 * 1000, max: 20, mess
 const inquiryLimiter = createRateLimiter({ windowMs: 10 * 60 * 1000, max: 20, message: 'Too many inquiry submissions. Please wait a few minutes.' });
 const authLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 10, message: 'Too many login attempts. Please try again after 15 minutes.' });
 
-// Clean up stale rate limit entries periodically (every hour)
-setInterval(() => {
-  const now = Date.now();
-  for (const [key, value] of rateLimitMap.entries()) {
-    if (now > value.resetTime) {
-      rateLimitMap.delete(key);
+// Clean up stale rate limit entries periodically (every hour) in long-running mode
+if (!process.env.VERCEL) {
+  const cleanupTimer = setInterval(() => {
+    const now = Date.now();
+    for (const [key, value] of rateLimitMap.entries()) {
+      if (now > value.resetTime) {
+        rateLimitMap.delete(key);
+      }
     }
+  }, 60 * 60 * 1000);
+  cleanupTimer.unref?.();
+}
+
+// ==============================================================================
+// 4B. DATABASE CONNECTION CACHING (Serverless & Local Safe)
+// ==============================================================================
+let connectionPromise = null;
+let hasSeeded = false;
+
+const connectToDatabase = async () => {
+  if (mongoose.connection.readyState === 1) {
+    if (!hasSeeded) {
+      hasSeeded = true;
+      await seedDatabaseIfNeeded();
+    }
+    return mongoose.connection;
   }
-}, 60 * 60 * 1000);
+
+  if (!connectionPromise) {
+    connectionPromise = mongoose
+      .connect(MONGO_URI, { serverSelectionTimeoutMS: 5000 })
+      .then(async (conn) => {
+        console.log('🍃 MongoDB Connected successfully to:', MONGO_URI);
+        if (!hasSeeded) {
+          hasSeeded = true;
+          await seedDatabaseIfNeeded();
+        }
+        return conn;
+      })
+      .catch((err) => {
+        connectionPromise = null;
+        throw err;
+      });
+  }
+
+  return connectionPromise;
+};
+
+const ensureDatabaseConnected = async (req, res, next) => {
+  try {
+    await connectToDatabase();
+    next();
+  } catch (err) {
+    console.error('⚠️ MongoDB connection error:', err.message);
+    res.status(503).json({
+      success: false,
+      message: 'Database connection unavailable',
+      error: err.message,
+    });
+  }
+};
 
 // ==============================================================================
 // 5. ADMIN AUTHENTICATION ENDPOINT
@@ -140,13 +192,13 @@ app.post('/api/admin/login', authLimiter, (req, res) => {
   }
 });
 
-// Routes with security middlewares
-app.use('/api/products', productRoutes);
-app.use('/api/orders', orderLimiter, orderRoutes);
-app.use('/api/inquiries', inquiryLimiter, inquiryRoutes);
+// Routes with security & DB connection middlewares
+app.use('/api/products', ensureDatabaseConnected, productRoutes);
+app.use('/api/orders', orderLimiter, ensureDatabaseConnected, orderRoutes);
+app.use('/api/inquiries', inquiryLimiter, ensureDatabaseConnected, inquiryRoutes);
 
 // Admin stats endpoint
-app.get('/api/stats', async (req, res) => {
+app.get('/api/stats', ensureDatabaseConnected, async (req, res) => {
   try {
     const totalOrders = await Order.countDocuments();
     const pendingOrders = await Order.countDocuments({ status: 'Pending' });
@@ -196,7 +248,12 @@ app.get('/api/farm-info', (req, res) => {
 });
 
 // Health check
-app.get('/api/health', (req, res) => {
+app.get('/api/health', async (req, res) => {
+  try {
+    await connectToDatabase();
+  } catch {
+    // Report disconnected state below without failing health endpoint
+  }
   res.json({
     status: 'online',
     timestamp: new Date().toISOString(),
@@ -279,7 +336,13 @@ app.get('*', (req, res, next) => {
   }
   const indexPath = path.join(clientDistPath, 'index.html');
   res.sendFile(indexPath, (err) => {
-    if (err) next();
+    if (err) {
+      return res.json({
+        status: 'online',
+        service: 'Kadaknath Farm API',
+        health: '/api/health',
+      });
+    }
   });
 });
 
@@ -314,16 +377,17 @@ const startServer = (initialPort, maxAttempts = 10) => {
   tryListen();
 };
 
-// Database connection & Server Start
-mongoose
-  .connect(MONGO_URI)
-  .then(async () => {
-    console.log('🍃 MongoDB Connected successfully to:', MONGO_URI);
-    await seedDatabaseIfNeeded();
-    startServer(PORT);
-  })
-  .catch((err) => {
-    console.error('⚠️ MongoDB connection error:', err.message);
-    console.log('🔄 Starting Express server with graceful in-memory storage fallback...');
-    startServer(PORT);
-  });
+// Database connection & Server Start (local / long-running hosts; Vercel imports app via api/index.js)
+if (!process.env.VERCEL) {
+  connectToDatabase()
+    .then(() => {
+      startServer(PORT);
+    })
+    .catch((err) => {
+      console.error('⚠️ MongoDB connection error:', err.message);
+      console.log('🔄 Starting Express server with graceful in-memory storage fallback...');
+      startServer(PORT);
+    });
+}
+
+export default app;
